@@ -149,9 +149,13 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
     {
-        policy.AllowAnyOrigin()
+        // SignalR sends credentials, and browsers reject a wildcard
+        // Access-Control-Allow-Origin on credentialed requests, so echo the
+        // caller's origin instead of using AllowAnyOrigin().
+        policy.SetIsOriginAllowed(_ => true)
               .AllowAnyMethod()
-              .AllowAnyHeader();
+              .AllowAnyHeader()
+              .AllowCredentials();
     });
     
     // Production CORS policy

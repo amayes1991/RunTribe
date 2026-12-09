@@ -51,7 +51,8 @@ public class ShoeController : ControllerBase
                 shoe.IsActive,
                 shoe.CreatedAt,
                 shoe.UpdatedAt,
-                TotalMiles = totalMiles
+                // Wear on the shoe: miles it had before it was added plus logged runs
+                TotalMiles = shoe.StartingMiles + totalMiles
             });
         }
 
@@ -120,6 +121,7 @@ public class ShoeController : ControllerBase
             Shoe = shoe,
             TotalRuns = totalRuns,
             TotalMiles = totalMiles,
+            LifetimeMiles = shoe.StartingMiles + totalMiles,
             TotalDuration = totalDuration,
             AveragePace = averagePace,
             LastRun = lastRun,

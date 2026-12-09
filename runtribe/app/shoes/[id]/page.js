@@ -71,7 +71,8 @@ export default function ShoeStatsPage() {
 
   const getMileagePercentage = () => {
     if (!shoeData?.shoe?.maxMiles) return null;
-    const percentage = (shoeData.totalMiles / shoeData.shoe.maxMiles) * 100;
+    const miles = shoeData.lifetimeMiles ?? shoeData.totalMiles;
+    const percentage = (miles / shoeData.shoe.maxMiles) * 100;
     return Math.min(percentage, 100);
   };
 
