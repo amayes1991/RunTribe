@@ -4,6 +4,11 @@ import { useState } from "react";
 import Head from 'next/head';
 import Link from 'next/link';
 import { useSession, signOut } from "next-auth/react";
+import FeatureDemos from "./components/FeatureDemos";
+// Static import lets Next.js generate a tiny inline blur placeholder at build time.
+// Photo by Fitsum Admasu on Unsplash (Unsplash License):
+// https://unsplash.com/photos/silhouette-of-three-women-running-on-grey-concrete-road-oGv9xIl7DkY
+import heroImage from "../public/hero-runners.jpg";
 
 export default function Home() {
   const [message, setMessage] = useState("");
@@ -185,10 +190,12 @@ export default function Home() {
       {/* Hero Section */}
       <header className="relative bg-[#1a1a1a] h-screen overflow-hidden">
         <Image
-          src="/run1.jpg"
-          alt="Runners"
+          src={heroImage}
+          alt="Three runners silhouetted against the rising sun"
           fill
           priority
+          placeholder="blur"
+          quality={60}
           sizes="100vw"
           className="object-cover opacity-40"
         />
@@ -234,6 +241,8 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      <FeatureDemos />
 
       {/* Core Features Section */}
       <section className="py-20 bg-[#1a1a1a]">
