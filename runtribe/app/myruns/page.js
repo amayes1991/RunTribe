@@ -5,6 +5,13 @@ import Header from "../components/Header";
 import { useState, useEffect } from "react";
 import { getImageUrl } from "../utils/imageUtils";
 
+// Today's date (YYYY-MM-DD) in the user's local time zone. toISOString() is UTC,
+// which defaults to tomorrow for evening runs west of Greenwich.
+const todayLocal = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
 export default function MyRuns() {
   const { data: session } = useSession();
   const [runs, setRuns] = useState([]);
@@ -24,7 +31,7 @@ export default function MyRuns() {
   const [newRun, setNewRun] = useState({
     title: "",
     notes: "",
-    runDate: new Date().toISOString().split('T')[0],
+    runDate: todayLocal(),
     duration: "",
     distance: "",
     pace: "",
@@ -415,7 +422,7 @@ export default function MyRuns() {
         setNewRun({
           title: "",
           notes: "",
-          runDate: new Date().toISOString().split('T')[0],
+          runDate: todayLocal(),
           duration: "",
           distance: "",
           pace: "",
